@@ -20,9 +20,18 @@ The NAND Dump Tools can be downloaded and installed in the following way:
 
 ```
 git clone https://github.com/SySS-Research/nand-dump-tools.git
-cd NAND_Dump_Tools
+cd nand-dump-tools
 ./setup.sh
 ```
+
+Note: NAND Dump Tools relies on `bchlib==0.7`, which in turn relies on `pyhon3.19.8`. Install `python3.19.8` for your operating system, after that execute:
+
+```
+python3.9 -m venv venv
+source venv/bin/activate
+pip install -r requirement.txt
+```
+
 
 ## Usage
 
@@ -52,7 +61,7 @@ optional arguments:
                         Output dump file
   -c CONFIG, --config CONFIG
                         Configuration file
-  -m MODE, --mode MODE  Vendor specific NAND mode (ATMEL, NXP_IMX28
+  -m MODE, --mode MODE  Vendor specific NAND mode (ATMEL, NXP_IMX28, NXP_P1014, YAFFS2 [experimental])
   --atmel-config        Retrieve ATMEL config from first page of the dump file
   --nxp-fcb-config      Retrieve NXP config from firmware control block (FCB) of first page of the dump file
 ```
@@ -92,14 +101,14 @@ The configuration of the ATMEL target system is read from the dump itself (PMECC
 
 ```
 $ ./nand_dump_decoder.sh -i ~/dump/SAMA5D4/dump1 -o sama.bin --atmel-config
- _   _   ___   _   _______  ______                        ______                   _                                                                                                                                
-| \ | | / _ \ | \ | |  _  \ |  _  \                       |  _  \                 | |                                                                                                                               
-|  \| |/ /_\ \|  \| | | | | | | | |_   _ _ __ ___  _ __   | | | |___  ___ ___   __| | ___ _ __                                                                                                                      
-| . ` ||  _  || . ` | | | | | | | | | | | '_ ` _ \| '_ \  | | | / _ \/ __/ _ \ / _` |/ _ \ '__|                                                                                                                     
-| |\  || | | || |\  | |/ /  | |/ /| |_| | | | | | | |_) | | |/ /  __/ (_| (_) | (_| |  __/ |                                                                                                                        
-\_| \_/\_| |_/\_| \_/___/   |___/  \__,_|_| |_| |_| .__/  |___/ \___|\___\___/ \__,_|\___|_|                                                                                                                        
-                                                  | |                                                                                                                                                               
-                                                  |_|                                                                                                                                                               
+ _   _   ___   _   _______  ______                        ______                   _        
+| \ | | / _ \ | \ | |  _  \ |  _  \                       |  _  \                 | |       
+|  \| |/ /_\ \|  \| | | | | | | | |_   _ _ __ ___  _ __   | | | |___  ___ ___   __| | ___ _ __ 
+| . ` ||  _  || . ` | | | | | | | | | | | '_ ` _ \| '_ \  | | | / _ \/ __/ _ \ / _` |/ _ \ '__|
+| |\  || | | || |\  | |/ /  | |/ /| |_| | | | | | | |_) | | |/ /  __/ (_| (_) | (_| |  __/ |
+\_| \_/\_| |_/\_| \_/___/   |___/  \__,_|_| |_| |_| .__/  |___/ \___|\___\___/ \__,_|\___|_|
+                                                  | |                                       
+                                                  |_|                                       
 NAND Dump Decoder v0.2 by Matthias Deeg - SySS GmbH (c) 2018-2020                                        
 ---                                                 
 [*] Found one binary input file (566231040 bytes)                                                        
